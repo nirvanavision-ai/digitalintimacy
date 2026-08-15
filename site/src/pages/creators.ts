@@ -1,0 +1,63 @@
+import { h } from '../lib/dom'
+import type { Page, RouterContext } from '../lib/router'
+import { docPage, section } from './doc'
+
+export function creatorsPage(_ctx: RouterContext): Page {
+  const splitTable = h('table', { class: 'split-table' },
+    h('thead', null, h('tr', null, h('th', null, 'One unlock'), h('th', null, 'Amount'))),
+    h('tbody', null,
+      h('tr', null, h('td', null, 'A viewer opens one of your doors'), h('td', null, '$1.00')),
+      h('tr', null, h('td', null, 'Your share, from the first dollar'), h('td', { class: 'price' }, '$0.80')),
+      h('tr', { class: 'total' }, h('td', null, 'The house'), h('td', null, '$0.20')),
+    ),
+  )
+
+  return docPage({
+    kicker: 'For creators',
+    title: ['Eighty percent, and ', h('em', null, 'nobody learns your name.')],
+    deck: 'Those are the two things that matter, in that order. The rest of the arrangement is below, in plain terms, because you have read enough creator agreements to know what vague ones cost.',
+    active: 'creators',
+    titleTag: 'Digital Intimacy — for creators',
+    sections: [
+      section('The split',
+        h('p', null, h('strong', null, 'You keep 80% of gross.'), ' Gross means the dollar the viewer spends, not what remains after we deduct our costs. No tiers to climb, no quotas to hold, no promotional rate that quietly expires.'),
+        splitTable,
+        h('p', null, 'Every unlock is a line in a ledger you can read: which node, when, your share. If your numbers and ours ever disagree, the ledger settles it — that is what it is for.'),
+      ),
+      section('How the money moves',
+        h('p', null, 'Viewers pre-fund a wallet before they watch anything. By the time someone opens your door, ', h('strong', null, 'the money has already cleared'), ' — which is why this model survives underwriting where subscription rebills don’t, and why disputes are structurally rare.'),
+        h('ul', null,
+          h('li', null, h('strong', null, 'Weekly payouts'), ' on cleared balances above $50, by ACH or SEPA at launch; further rails as they pass diligence.'),
+          h('li', null, h('strong', null, 'No clawbacks for viewer whim.'), ' A refund of a viewer’s unused wallet balance never touches earnings you’ve already made.'),
+          h('li', null, h('strong', null, 'Taxes handled like a payroll, not a mystery'), ' — onboarding collects the right form for where you are, once.'),
+        ),
+      ),
+      section('Why sequences pay better',
+        h('p', null, 'You publish sequences: ordered episodes where the opening is free and the paywall lands on the first real decision. Then the signature move — ', h('strong', null, 'the fork'), '. A viewer reaches a choice, picks a door, pays a dollar for the path.'),
+        h('p', null, 'Entitlements are per node. A viewer who loves the work walks a second path, and a third — ', h('strong', null, 'one shoot, sold as many times as you gave them reasons to choose'), '. Your best audience pays you more because you offered more, not because a timer bullied them. We don’t do timers. Read the ', h('a', { href: '#/terms' }, 'terms'), ' — the absence is deliberate.'),
+      ),
+      section('Verification, honestly described',
+        h('p', null, 'Once, at enrolment: government ID and a liveness check, run by an accredited provider. Then, on ', h('strong', null, 'every upload'), ': an automated match of the person in the frame against the person who enrolled, and a human review before anything publishes.'),
+        h('p', null, 'This is friction, and it is the point. It is how you know your account cannot be worn by someone who stole your files, and it is why this platform can operate lawfully in states the incumbents abandoned. Bringing a back catalogue? Each import carries its production date, checked against your verified date of birth — the boring rigour that keeps the whole house standing.'),
+      ),
+      section('Privacy, both directions',
+        h('ul', null,
+          h('li', null, h('strong', null, 'Double-blind by architecture.'), ' Viewers see your stage name; you see their screen name. Neither of you can reach the other’s legal identity — not through billing, not through disputes, not through a support ticket.'),
+          h('li', null, h('strong', null, 'Documents stay with the custodian.'), ' Your ID lives in restricted 2257 record-keeping, sealed away from every system that serves the feed. The people who run your videos cannot open your records.'),
+          h('li', null, h('strong', null, 'Files are scrubbed.'), ' Location and device metadata are stripped from every upload and verified gone on the output, not assumed.'),
+          h('li', null, h('strong', null, 'Disputes use your stage name.'), ' Paperwork that leaves this platform never carries your legal one.'),
+        ),
+      ),
+      section('Solo, for now',
+        h('p', null, 'At launch, one verified performer per film — a database rule, not a guideline. Scenes with more people require verifying more people, and we won’t take a countersignature’s word for a face. When the duet flow exists it will be built like everything else here: properly, then shipped.'),
+      ),
+      section('Getting in',
+        h('p', null, 'The launch cohort is small and hand-picked. Write to us with links to where you publish now — links only; ', h('strong', null, 'we never accept files by email'), ', yours or anyone’s. We reply within a week with the honest state of the timeline.'),
+        h('div', { class: 'contact-card' },
+          h('span', { class: 'mono-label' }, 'The creator desk'),
+          h('a', { href: 'mailto:creators@digitalintimacy.com' }, 'creators@digitalintimacy.com'),
+        ),
+      ),
+    ],
+  })
+}
